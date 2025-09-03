@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: telegram-izin-bot
+    env: python
+    plan: free # atau 'starter' jika Anda membutuhkan lebih banyak resource
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python main.py"
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: FIREBASE_DATABASE_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: FIREBASE_KEY_JSON
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.5 # Anda bisa menyesuaikan versi Python
